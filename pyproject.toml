@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netvulnscan"
+version = "0.2.0"
+description = "Lightweight, dependency-free TCP port scanner with exposure notes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Naser Alzouabi" }]
+keywords = ["security", "port-scanner", "network", "vulnerability"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.scripts]
+netvulnscan = "netvulnscan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/noxvix/NetVulnScan-"
+Issues = "https://github.com/noxvix/NetVulnScan-/issues"
+
+[tool.setuptools.packages.find]
+include = ["netvulnscan*"]
