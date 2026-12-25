@@ -3,8 +3,8 @@ import threading
 
 import pytest
 
-from netvulnscan.cli import render
-from netvulnscan.core import expand_targets, parse_ports, probe_port, scan_host
+from threatlens.cli import render
+from threatlens.core import expand_targets, parse_ports, probe_port, scan_host
 
 
 def test_parse_ports_list_and_range():
@@ -68,3 +68,15 @@ def test_scan_host_and_render(open_port):
     assert "127.0.0.1" in render([result], "text")
     assert '"ip": "127.0.0.1"' in render([result], "json")
     assert render([result], "csv").splitlines()[0] == "ip,port,service,note,banner"
+
+
+def test_tls_info_closed_port():
+    from threatlens.core import tls_info
+    assert "error" in tls_info("127.0.0.1", port=1, timeout=0.5)
+
+
+def test_html_render():
+    from threatlens.cli import render
+    from threatlens.core import HostResult, PortResult
+    out = render([HostResult("127.0.0.1", [PortResult(22, "open", "SSH", "note")])], "html")
+    assert "ThreatLens report" in out and "SSH" in out
