@@ -3,8 +3,8 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "netvulnscan"
-version = "0.2.0"
+name = "threatlens-scan"
+version = "0.3.0"
 description = "Lightweight, dependency-free TCP port scanner with exposure notes"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,11 +18,11 @@ classifiers = [
 ]
 
 [project.scripts]
-netvulnscan = "netvulnscan.cli:main"
+threatlens = "threatlens.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/noxvix/NetVulnScan-"
-Issues = "https://github.com/noxvix/NetVulnScan-/issues"
+Homepage = "https://github.com/noxvix/ThreatLens"
+Issues = "https://github.com/noxvix/ThreatLens/issues"
 
 [tool.setuptools.packages.find]
-include = ["netvulnscan*"]
+include = ["threatlens*"]

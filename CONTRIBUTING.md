@@ -1,11 +1,11 @@
-# Contributing to NetVulnScan
+# Contributing to ThreatLens
 
-Thanks for helping! NetVulnScan is a small, dependency-free Python tool — contributions of any size are welcome.
+Thanks for helping! ThreatLens is a small, dependency-free Python tool — contributions of any size are welcome.
 
 ## Quick start
 ```bash
-git clone https://github.com/noxvix/NetVulnScan-.git
-cd NetVulnScan-
+git clone https://github.com/noxvix/ThreatLens.git
+cd ThreatLens
 pip install pytest
 python -m pytest -q
 ```

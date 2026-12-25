@@ -1,10 +1,10 @@
-# NetVulnScan
+# ThreatLens
 
 A lightweight, dependency-free TCP port scanner with plain-language exposure notes — built for security students, SOC analysts, and small teams who need a quick, understandable check of what's exposed on their own network.
 
 > ⚠️ **Authorized use only.** Scan only systems you own or have explicit written permission to test. Unauthorized scanning may be illegal in your jurisdiction.
 
-## Why NetVulnScan?
+## Why ThreatLens?
 - **Zero dependencies** — pure Python 3.10+ standard library. No nmap binary, no pip installs to run it.
 - **Exposure notes, not scareware** — an open port isn't a confirmed vulnerability. Each finding explains *why it deserves a second look* (e.g. Telnet = cleartext, Redis = often unauthenticated).
 - **Fast** — concurrent probes with configurable timeouts and workers.
@@ -13,23 +13,23 @@ A lightweight, dependency-free TCP port scanner with plain-language exposure not
 
 ## Install
 ```bash
-git clone https://github.com/noxvix/NetVulnScan-.git
-cd NetVulnScan-
-pip install .          # provides the `netvulnscan` command
+git clone https://github.com/noxvix/ThreatLens.git
+cd ThreatLens
+pip install .          # provides the `threatlens` command
 # or run without installing:
-python -m netvulnscan.cli 127.0.0.1
+python -m threatlens.cli 127.0.0.1
 ```
 
 ## Usage
 ```bash
 # Scan common services on one host
-netvulnscan 192.168.1.10
+threatlens 192.168.1.10
 
 # Specific ports (lists and ranges) across a subnet, JSON output
-netvulnscan 192.168.1.0/24 -p 22,80,443,8000-8010 -f json -o results.json
+threatlens 192.168.1.0/24 -p 22,80,443,8000-8010 -f json -o results.json
 
 # CSV for a spreadsheet, with service banners
-netvulnscan example.local -f csv --banner -o results.csv
+threatlens example.local -f csv --banner -o results.csv
 ```
 
 Example output:
@@ -53,8 +53,8 @@ Example output:
 
 ## Roadmap
 - [ ] UDP scanning for DNS/SNMP
-- [ ] TLS certificate checks (expiry, weak protocols)
-- [ ] HTML report output
+- [x] TLS certificate checks (expiry, version) `--tls`
+- [x] HTML report output `-f html`
 - [ ] PyPI release
 
 ## Contributing
@@ -66,4 +66,4 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 ## بالعربي
-NetVulnScan أداة خفيفة لفحص المنافذ المفتوحة على شبكتك، بدون أي مكتبات خارجية. تعرض كل منفذ مفتوح مع شرح مبسّط لسبب أهميته أمنيًا، وتدعم الإخراج بصيغ نصية وJSON وCSV. استخدمها فقط على الأنظمة التي تملكها أو لديك إذن صريح بفحصها.
+ThreatLens أداة خفيفة لفحص المنافذ المفتوحة على شبكتك، بدون أي مكتبات خارجية. تعرض كل منفذ مفتوح مع شرح مبسّط لسبب أهميته أمنيًا، وتدعم الإخراج بصيغ نصية وJSON وCSV. استخدمها فقط على الأنظمة التي تملكها أو لديك إذن صريح بفحصها.
